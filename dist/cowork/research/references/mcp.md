@@ -6,9 +6,9 @@ Read [platform setup and API contract](../resources/platform.md) before the firs
 
 Install the platform skill library from this repository using its installer; preserve existing skill and MCP configurations. If the library is already installed, connect the server without reinstalling unrelated tools.
 
-MCP endpoint: `https://api.grep.ai/api/v2/mcp`. Prefer the host's supported remote-server/OAuth flow. For Claude Code, the HTTP server entry uses `type: "http"`, not `transport`. A minimal project entry is:
+MCP endpoint: `https://api.grep.ai/mcp`. Prefer the host's supported remote-server/OAuth flow. For Claude Code, the HTTP server entry uses `type: "http"`, not `transport`. A minimal project entry is:
 ```json
-{"mcpServers":{"grep":{"type":"http","url":"https://api.grep.ai/api/v2/mcp"}}}
+{"mcpServers":{"grep":{"type":"http","url":"https://api.grep.ai/mcp"}}}
 ```
 For API-key clients, use the host's secret/environment configuration for the Authorization bearer header. Do not paste a key into a tracked `.mcp.json`, print the session file, or reuse an OTP session JWT as a permanent token. Different clients use different configuration formats; inspect the host's existing configuration before editing. Preserve other server entries and custom Grep endpoints.
 
