@@ -20,7 +20,7 @@ cd ~/.grep-research-skills
 
 This installs the checked-out source, including unreleased changes. For an unreleased branch, check out that branch before setup. This revision adds a `grep-skills` executable alias in the same package.
 
-The installer links skills for Claude Code and detects Codex, Cursor, and OpenClaw installations. It preserves real user-owned skill directories. Connect Grep through your client's MCP setup at `https://api.grep.ai/api/v2/mcp`, or set `GREP_API_KEY` securely for REST. Do not commit API keys in project configuration.
+The installer links skills for Claude Code and detects Codex, Cursor, and OpenClaw installations. It preserves real user-owned skill directories. Connect Grep through your client's MCP setup at `https://api.grep.ai/mcp`, or set `GREP_API_KEY` securely for REST. Do not commit API keys in project configuration.
 
 Start with `/grep-platform`, or ask: “Agentify the company research procedure we have been repeating.”
 

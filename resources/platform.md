@@ -8,7 +8,7 @@ Resolve the actual SKILL.md path (follow symlinks). For a repository/install ski
 
 ## Connect
 
-Prefer an already connected Grep MCP server. URL: `https://api.grep.ai/api/v2/mcp`. Use the client's OAuth connection flow or an API key from Grep's developer key settings. Discover actual tool schemas; there is no fixed tool count. `research_create` remains the MCP run operation; REST has the `/run` alias. The server still names agent lifecycle tools `expert_*`.
+Prefer an already connected Grep MCP server. URL: `https://api.grep.ai/mcp`. Use the client's OAuth connection flow or an API key from Grep's developer key settings. Discover actual tool schemas; there is no fixed tool count. `research_create` remains the MCP run operation; REST has the `/run` alias. The server still names agent lifecycle tools `expert_*`.
 
 For REST, prefer `GREP_API_KEY` in the environment. `GREP_ACCESS_TOKEN` accepts an OAuth access token scoped to this deployment's v2 resource. Do not print these values. An email-OTP session JWT is not a v2 OAuth token; the legacy CLI research path can use v1 for those sessions, but platform creation/configuration requires v2 auth. Never downgrade a failing v2 write to v1 automatically.
 

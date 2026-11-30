@@ -34,3 +34,9 @@ test('all skills are discoverable and consolidated references resolve',()=>{
  for(const file of fs.readdirSync(path.join(root,'dist/cowork/research/references')))checkLinks(path.join(root,'dist/cowork/research/references',file));
  const version=require('../package.json').version;assert.equal(manifest.version,version);assert.equal(require('../.claude-plugin/plugin.json').version,version);assert.equal(require('../package-lock.json').version,version);
 });
+test('every MCP URL a reader is given is <host>/mcp: Descope signs in only there, never at /api/v2/mcp',()=>{
+ const files=execFileSync('git',['ls-files','README.md','skills','resources','dist','setup','.well-known','.claude-plugin'],{cwd:root,encoding:'utf8'}).split('\n').filter(f=>/\.(md|json|txt)$/.test(f));
+ assert.ok(files.includes('skills/grep-mcp/SKILL.md'));
+ const stale=files.filter(f=>fs.readFileSync(path.join(root,f),'utf8').includes('/api/v2/mcp'));
+ assert.deepEqual(stale,[],'these give the /api/v2/mcp URL, which sign-in refuses; give <host>/mcp');
+});
