@@ -50,3 +50,6 @@ grep -oP '^\| `\K[a-z0-9-]+(?=`)' resources/experts.md | sort -u > /tmp/local.tx
 diff /tmp/live.txt /tmp/local.txt
 # No output = in sync. Output = drift; regenerate this file.
 ```
+
+<!-- DRIFT DETECTED 2026-12-23T06:25:46Z -->
+<!-- See workflow run: https://github.com/Parcha-ai/grepai-skills/actions/runs/51265640223 -->
